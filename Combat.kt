@@ -1,5 +1,6 @@
 package best.spaghetcodes.duckdueller.bot.player
 
+import best.spaghetcodes.duckdueller.bot.features.Adaptive
 import best.spaghetcodes.duckdueller.utils.RandomUtils
 import best.spaghetcodes.duckdueller.utils.TimeUtils
 
@@ -83,8 +84,12 @@ object Combat {
     // average of two rolls clusters durations toward the middle of the range, with the occasional
     // long or short stretch, instead of a flat uniform spread
     private fun nextStrafeDelay(): Int {
-        val a = RandomUtils.randomIntInRange(randomStrafeMin, randomStrafeMax)
-        val b = RandomUtils.randomIntInRange(randomStrafeMin, randomStrafeMax)
+        // the adaptive engine scales the hold times based on what has been working against this opponent
+        val m = Adaptive.strafeMultiplier()
+        val lo = (randomStrafeMin * m).toInt().coerceAtLeast(120)
+        val hi = (randomStrafeMax * m).toInt().coerceAtLeast(lo + 50)
+        val a = RandomUtils.randomIntInRange(lo, hi)
+        val b = RandomUtils.randomIntInRange(lo, hi)
         return (a + b) / 2
     }
 

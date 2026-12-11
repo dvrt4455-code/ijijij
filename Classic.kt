@@ -1,6 +1,7 @@
 package best.spaghetcodes.duckdueller.bot.bots
 
 import best.spaghetcodes.duckdueller.DuckDueller
+import best.spaghetcodes.duckdueller.bot.features.Retreat
 import best.spaghetcodes.duckdueller.bot.BotBase
 import best.spaghetcodes.duckdueller.bot.features.Bow
 import best.spaghetcodes.duckdueller.bot.features.MovePriority
@@ -13,7 +14,7 @@ import best.spaghetcodes.duckdueller.utils.*
 import net.minecraft.init.Blocks
 import net.minecraft.util.Vec3
 
-class Classic : BotBase("/play duels_classic_duel"), Bow, Rod, MovePriority {
+class Classic : BotBase("/play duels_classic_duel"), Bow, Rod, Retreat, MovePriority {
 
     override fun getName(): String {
         return "Classic"
@@ -31,6 +32,8 @@ class Classic : BotBase("/play duels_classic_duel"), Bow, Rod, MovePriority {
 
     var shotsFired = 0
     var maxArrows = 5
+
+    override var lastGap = 0L
 
     override fun onGameStart() {
         Movement.startSprinting()
@@ -99,6 +102,11 @@ class Classic : BotBase("/play duels_classic_duel"), Bow, Rod, MovePriority {
                 Mouse.startTracking()
             } else {
                 Mouse.stopTracking()
+            }
+
+            // very low health compared to the opponent: back away, spam the rod, heal
+            if (retreatTick(mc.thePlayer, opponent()!!, distance)) {
+                return
             }
 
             if (distance < (DuckDueller.config?.maxDistanceAttack ?: 10)) {

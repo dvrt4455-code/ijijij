@@ -1,6 +1,7 @@
 package best.spaghetcodes.duckdueller.bot.bots
 
 import best.spaghetcodes.duckdueller.DuckDueller
+import best.spaghetcodes.duckdueller.bot.features.Retreat
 import best.spaghetcodes.duckdueller.bot.BotBase
 import best.spaghetcodes.duckdueller.bot.StateManager
 import best.spaghetcodes.duckdueller.bot.features.*
@@ -14,7 +15,7 @@ import net.minecraft.util.Vec3
 import java.util.Random
 import kotlin.math.floor
 
-class OP : BotBase("/play duels_op_duel"), Bow, Rod, MovePriority, Potion, Gap {
+class OP : BotBase("/play duels_op_duel"), Bow, Rod, Retreat, MovePriority, Potion, Gap {
 
     override fun getName(): String {
         return "OP"
@@ -119,6 +120,11 @@ class OP : BotBase("/play duels_op_duel"), Bow, Rod, MovePriority, Potion, Gap {
                 Mouse.startTracking()
             } else {
                 Mouse.stopTracking()
+            }
+
+            // very low health compared to the opponent: back away, spam the rod, heal
+            if (retreatTick(mc.thePlayer, opponent()!!, distance)) {
+                return
             }
 
             if (distance < (DuckDueller.config?.maxDistanceAttack ?: 10)) {

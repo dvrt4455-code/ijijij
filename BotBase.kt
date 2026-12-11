@@ -1,6 +1,7 @@
 package best.spaghetcodes.duckdueller.bot
 
 import best.spaghetcodes.duckdueller.DuckDueller
+import best.spaghetcodes.duckdueller.bot.features.Adaptive
 import best.spaghetcodes.duckdueller.bot.player.*
 import best.spaghetcodes.duckdueller.core.KeyBindings
 import best.spaghetcodes.duckdueller.utils.*
@@ -285,6 +286,7 @@ open class BotBase(val queueCommand: String, val quickRefresh: Int = 10000) {
         registerPacketListener()
         if (toggled) {
             onTick()
+            Adaptive.tick(mc.thePlayer, opponent)
 
             if (StateManager.state != StateManager.States.PLAYING) {
                 ticksSinceGameStart++

@@ -161,6 +161,22 @@ class Config : Vigilant(File(DuckDueller.configLocation), sortingBehavior = Conf
     )
     val maxDistanceAttack = 5
 
+    @Property(
+        type = PropertyType.SWITCH,
+        name = "Adaptive Learning",
+        description = "The bot learns from each fight (strafe timing, rod lead) and remembers opponents between games.",
+        category = "Combat",
+    )
+    var adaptiveLearning = true
+
+    @Property(
+        type = PropertyType.SWITCH,
+        name = "Low HP Retreat",
+        description = "When health is far below the opponent's, back away, spam the rod and eat a golden apple.",
+        category = "Combat",
+    )
+    var lowHpRetreat = true
+
     /*
         Auto GG
      */

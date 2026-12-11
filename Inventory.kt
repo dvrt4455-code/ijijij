@@ -48,6 +48,23 @@ object Inventory {
     }
 
     /**
+     * How many of an item are in the hotbar (name match, like setInvItem)
+     */
+    fun countHotbar(item: String): Int {
+        val _item = item.lowercase()
+        var total = 0
+        if (DuckDueller.mc.thePlayer != null && DuckDueller.mc.thePlayer.inventory != null) {
+            for (i in 0..8) {
+                val stack = DuckDueller.mc.thePlayer.inventory.getStackInSlot(i)
+                if (stack != null && stack.unlocalizedName.lowercase().contains(_item)) {
+                    total += stack.stackSize
+                }
+            }
+        }
+        return total
+    }
+
+    /**
      * Checks it the player has this item in their inventory
      */
     fun hasItem(item: String): Boolean {
